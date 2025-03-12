@@ -1,6 +1,19 @@
 ## Goal
 Create from scratch a MUD (Multi-User Dungeon), a multiplayer real-time virtual world.
-This should be a dynamic and living world represented by interesting and unique text. The world should be thematic and descriptive text should be flavourful and unique. For example, instead of "You pick up a rock", you'd read "Reaching out into the water you touch upon a pebble slick with algae. Rubbing it smooth, underneath, so you decide to pocket it."
+This should be a dynamic and living world represented by interesting and unique text. The world should be thematic and descriptive text should be flavourful and unique. Players should have some initial direction and then be left to their own devices in the sandbox. Below is an example of the descriptive text and of the players' gameplay.
+
+**User Experience**
+
+For an example of descriptive text, instead of `"You pick up a rock"`, you'd read `"Reaching out into the water you touch upon a pebble slick with algae. Rubbing it smooth and feeling across an edge, it reminds you of a home since-forgotten. You decide to gently pocket this inkling of a memory."`
+
+**Emergent Gameplay**
+
+Gameplay should be emergent and stem from dynamic interactions between other characters, setting their own goals and encouraging their creativity. 
+Player goals could stem from:
+* Trying to attain rare or valuable items, such as monetary value, or prerequisite rarity. 
+* Progressing their character in roleplaying, which good worldbuilding would encourage, for example with unique titles, ownership or challenges.
+
+_Note: In general, I'd like gameplay to potentially be challenging, but open to flexibility, with degrees of randomness and persistent danger._
 
 ## Purpose
 I need to practice implementing a wide variety of features into a large existing codebase. So I decided to create a large project that requires a strong internal organisational structure. It should be highly ambitious but achievable, broken down into small steps.
