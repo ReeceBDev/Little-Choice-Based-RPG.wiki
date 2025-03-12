@@ -16,11 +16,31 @@ Each character should, independently of one another, interact with the world and
 * **Unique user interfaces** - Each user needs their own user interface independent from one another, to send commands and receive information.
 
 ## Expected issues:
-### **Logical timing**
+### Logical timing
 
 I expect I will be running into hitches with logic timing.
 
 **Potential solutions**
-1. A logic sequencer of some kind. ``To process received commands in an ordered manner, remove duplicate commands or test the command is sensible, first.``
-2. Client-sided logic. ``This will help move some logic outside of the main program, which will enable the user experience to be snappier especially within menus.``
+1. Client-sided logic. ``This will help move player-specific logic outside of the main program, which will enable the user experience to be snappier especially within menus.``
+2. A logic sequencer of some kind. ``To process received commands in an ordered manner, remove duplicate commands or test the command is sensible, first.``
 3. Multi-threaded logic. ``Since everything happening linearly may still retain some issues, separating this might help things perform without hitches.``
+
+### Discussion
+**Client Sided Logic**
+I've realised that since each player will ideally need independent logic, all of it should be done on the client-side. This way, player-specific processing is outsourced to run separately. The player client can simply interface with the server, which may process requests whenever it wants, since it no longer needs to be immediate.
+
+This could even be further scaled later up or down as needed. Some examples of that:
+* Moving logic to the server may increase security and compliance and decrease the risk of errors.
+* Move logic to the client may increase performance dramatically, since there will be no hanging to perform the task.
+
+If I do need to consider moving player-specific logic to the server-side, I should consider how that gets handled to remain performant. For example, multi-threading, or even as a separate process (or separate processes per player?). This will need further consideration.
+
+**Multi-Threaded Logic**
+Could be as simple as one thread being responsible for simulating the world, like NPC decisions, damage, world generation and so on.
+While a separate thread is responsible for running each object action or interaction, queued from the scheduler.
+(This should let me watch for performance issues and hangs, while keeping things linear.)
+Any additional player-centric workload that happens server-side might best be handled by an additional thread.
+
+**Scheduler**
+I like the idea of this a lot, for monitoring performance and ensuring tasks don't get executed when they no longer can be.
+This can integrate well with metrics and logging.
