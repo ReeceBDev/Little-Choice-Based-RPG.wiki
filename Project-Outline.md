@@ -33,7 +33,7 @@ All of these requirements build a basic structure for additional features to ope
 | Inventory System |
 | Interaction System |
 | Persistent World-State | 
-| Multi-User | Simultaneous access to several users of the application at once, each with their own player character and interaction tools. | Link
+| Multi-User Functionality | Simultaneous access to several users of the application at once, each with their own player character and interaction tools. | [Link](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Multi%E2%80%90User-Functionality-(Proposal))
 
 _Each requirement is chronologically ordered after pre-requisite requirements. So a description could talk about a requirement that is above it._
 
