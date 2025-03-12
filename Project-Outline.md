@@ -23,11 +23,35 @@ I'm not afraid of creating complex solutions. For example, maybe my hill needs i
 
 ### Requirements
 Essential functionality that pertains to the fundamental objective.
-All of these must be included to provide a basic structure for the additional features to operate within.
+All of these requirements build a basic structure for additional features to operate within.
 
-|
+| Requirement | Description | Page |
+| :--- | :--- | :--- |
+| Navigable World |
+| User Interface | 
+| In-Game Objects |
+| Inventory System |
+| Interaction System |
+| Persistent World-State | 
+| Multi-User | Simultaneous access to several users of the application at once, each with their own player character and interaction tools. | Link
+
+_Each requirement is chronologically ordered after pre-requisite requirements. So a description could talk about a requirement that is above it._
 
 ## Additional Features
-Optional content that enhances the user experience.
-Since these are not essential, each feature listed here may be ignored.
-(However, each feature will present an additional challenge that I'd like to tackle.)
+Optional content that enhances the user experience. 
+
+These are split into two categories:
+* Features, which represent the 
+* Gameplay
+
+Since these are not essential, each feature listed here may be ignored. However, each feature will present an additional challenge that I'd like to tackle.
+> The challenge of building these systems is itself my goal. - Reece
+
+### Functionality
+* Characters - `In-world characters that perform actions themselves.`
+* Conversable Characters - `Lets users talk to and subsequently interact conversationally with characters.`
+* Combat Descriptions - `Dynamic combat descriptions that dramatically represents combat to the player.`
+
+### Gameplay
+* Trader Characters - `Player characters can buy and sell objects from shops.`
+* Resource Gathering - `Items are harvestable from game objects around the world.` `For example, an apple can be taken from an apple-tree, which might re-grow. Or the tree could be chopped down, for wood. The tree itself, however, is not pick-up-able.` **`Hence, the tree provides resources.`**
