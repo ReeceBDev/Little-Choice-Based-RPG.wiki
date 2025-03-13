@@ -27,6 +27,7 @@ When a player sends a command that takes a long time to execute, everything else
 
 ### Discussion
 **Client Sided Logic**
+
 I've realised that since each player will ideally need independent logic, all of it should be done on the client-side. This way, player-specific processing is outsourced to run separately. The player client can simply interface with the server, which may process requests whenever it wants, since it no longer needs to be immediate.
 
 This could even be further scaled later up or down as needed. Some examples of that:
@@ -36,11 +37,15 @@ This could even be further scaled later up or down as needed. Some examples of t
 If I do need to consider moving player-specific logic to the server-side, I should consider how that gets handled to remain performant. For example, multi-threading, or even as a separate process (or separate processes per player?). This will need further consideration.
 
 **Multi-Threaded Logic**
+
 Could be as simple as one thread being responsible for simulating the world, like NPC decisions, damage, world generation and so on.
+
 While a separate thread is responsible for running each object action or interaction, queued from the scheduler.
 (This should let me watch for performance issues and hangs, while keeping things linear.)
+
 Any additional player-centric workload that happens server-side might best be handled by an additional thread.
 
 **Scheduler**
+
 I like the idea of this a lot, for monitoring performance and ensuring tasks don't get executed when they no longer can be.
 This can integrate well with metrics and logging.
