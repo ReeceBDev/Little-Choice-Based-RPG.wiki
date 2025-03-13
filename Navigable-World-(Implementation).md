@@ -60,6 +60,20 @@ _The lower the number, the higher the priority._
 Inside each room is at least one ``RoomDirection``. This is an immaterial-derived ``GameObject``.
 The ``RoomDirection`` points towards a different room's ``RoomID``.
 
+Each ``RoomDirection`` contains a description that is read out when the player travels along it, named ``TravelDescriptor``.
+
+An ``ObjectID`` may be associated with the ``RoomDirection``. This hides the RoomDirection inside that ObjectID, and may only be called by that ObjectID.
+The Object must be specifically coded to contain a RoomDirection interaction.
+
+**Example Implementation**
+
+If a door is responsible for the transition between two rooms, it can be associated with a ``RoomDirection``.
+This way, the player doesn't see the ``RoomDirection``'s travel choice directly. Instead, they only see the door. 
+Using the door lets them walk through and travel to the new room. 
+
+This means you can deny access to a ``RoomDirection`` by associating a door and keeping the door closed. Maybe, even lock the door.
+Alternatively, the door could itself reveal the usual travel ``Choice`` when open, and hide it again when closed. 
+
 ### Player Navigation
 When a player enters a room, they are added to its list of ``GameObject``.
 The player's User Interface will check every ``GameObject`` in the room to see if it contains any ``Choice``.
