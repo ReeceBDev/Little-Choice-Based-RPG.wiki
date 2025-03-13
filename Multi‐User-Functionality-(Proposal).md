@@ -18,7 +18,7 @@ Each character should, independently of one another, interact with the world and
 ## Expected issues:
 ### Logical timing
 
-I expect I will be running into hitches with logic timing.
+When a player sends a command that takes a long time to execute, everything else will hang. Other users will not be able to open menus, or even start the game, until it is complete. Therefore, the logical workload needs to be distributed so that it can work simultaneously, enabling multiple users to use the system at once.
 
 **Potential solutions**
 1. Client-sided logic. ``This will help move player-specific logic outside of the main program, which will enable the user experience to be snappier especially within menus.``
