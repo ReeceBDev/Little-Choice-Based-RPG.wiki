@@ -38,9 +38,9 @@ These labels refer to the terrain. For example, if the land is Arid versus Fores
 The player receives a description of a room. This is made up of a variety of ``descriptor``.
 Descriptors are pieces of text that describe the scene unfolding before the player.
 
-Each ``descriptor`` is given a ``priority``. If two descriptors talk about the same ``GameObject``, then whichever has the higher ``priority`` is the only one that is used of the two.
+Each ``descriptor`` is given a ``priority``. If two descriptors talk about the same [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject), then whichever has the higher ``priority`` is the only one that is used of the two.
 
-Each ``descriptor`` contains a variety of conditions that relate to the state of known ``GameObject`` within the room.
+Each ``descriptor`` contains a variety of conditions that relate to the state of known [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject) within the room.
 If the state matches, the ``descriptor`` is valid and its description will be considered for return.
 
 **Example Implementation**
@@ -57,13 +57,13 @@ In the following example:
 _The lower the number, the higher the priority._
 
 ## ``RoomDirection``
-Inside each room is at least one ``RoomDirection``. This is an immaterial-derived ``GameObject``.
+Inside each room is at least one ``RoomDirection``. This is an immaterial-derived [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject).
 The ``RoomDirection`` points towards a different room's ``RoomID``.
 
 Each ``RoomDirection`` contains a description that is read out when the player travels along it, named ``TravelDescriptor``.
 
-An ``ObjectID`` may be associated with the ``RoomDirection``. This hides the RoomDirection inside that ObjectID, and may only be called by that ObjectID.
-The Object must be specifically coded to contain a RoomDirection interaction.
+An ``ObjectID`` may be associated with the ``RoomDirection``. This hides the ``RoomDirection`` inside that ``ObjectID``, and may only be called by that ``ObjectID``.
+The [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject) must be specifically coded to contain a ``RoomDirection`` interaction.
 
 **Example Implementation**
 
@@ -75,8 +75,8 @@ This means you can deny access to a ``RoomDirection`` by associating a door and 
 Alternatively, the door could itself reveal the usual travel ``Choice`` when open, and hide it again when closed. 
 
 ### Player Navigation
-When a player enters a room, they are added to its list of ``GameObject``.
-The player's User Interface will check every ``GameObject`` in the room to see if it contains any ``Choice``.
+When a player enters a room, they are added to its list of [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject).
+The player's User Interface will check every [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject) in the room to see if it contains any ``Choice``.
 When a ``RoomDirection`` is found, the user interface displays its ``Choice`` as an option. The player can then select this ``choice`` to automatically give their movement method a destination.
 
 ![](https://github.com/ReeceBDev/Little-Choice-Based-RPG/blob/master/Wiki%20Images/Room%20class%20diagram.png)
