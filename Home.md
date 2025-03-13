@@ -11,7 +11,7 @@ For an example of descriptive text, instead of `"You pick up a rock"`, you'd rea
 Gameplay should be emergent and stem from dynamic interactions between other characters, setting their own goals and encouraging their creativity. 
 Player goals could stem from:
 * Trying to attain rare or valuable items, such as monetary value, or prerequisite rarity. 
-* Progressing their character in roleplaying, which good worldbuilding would encourage, for example with unique titles, ownership or challenges.
+* Progressing their character in roleplaying, which good worldbuilding would encourage. Some examples are unique titles, property ownership or challenges.
 
 _Note: In general, I'd like gameplay to potentially be challenging, but open to flexibility, with degrees of randomness and persistent danger._
 
