@@ -57,7 +57,7 @@ In the following example:
 _The lower the number, the higher the priority._
 
 ## ``RoomDirection``
-Inside each room is at least one ``RoomDirection``. This is an immaterial-derived [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject).
+Inside each room is at least one ``RoomDirection``. This is an [Immaterial](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#immaterial-gameobject)-derived [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject).
 The ``RoomDirection`` points towards a different room's ``RoomID``.
 
 Each ``RoomDirection`` contains a description that is read out when the player travels along it, named ``TravelDescriptor``.
@@ -81,4 +81,4 @@ When a ``RoomDirection`` is found, the user interface displays its ``Choice`` as
 
 ![](https://github.com/ReeceBDev/Little-Choice-Based-RPG/blob/master/Wiki%20Images/Room%20class%20diagram.png)
 
-_Class diagram of ``Room`` and its related struct, ``RoomType``. The ``immaterial``-derived ``GameObject`` named '``RoomDirection``' is highlighted in red._
+_Class diagram of ``Room`` and its related struct, ``RoomType``. The [``Immaterial``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#immaterial-gameobject)-derived [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject) named [``'RoomDirection'``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Navigable-World-%28Implementation%29/#roomdirection) is highlighted in red._
