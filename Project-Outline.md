@@ -31,19 +31,19 @@ All of these requirements build a basic structure for additional features to ope
 | User Interface | Shows a description of the location, and send commands back. Can present information or sub-menus, i.e. player status. |
 | In-Game Objects | Items and characters in the world, ranging from furniture to birds. Described within each area for the player. Interactable. |
 | Player Character | A game object unique to each user. Provides the basis for what the user interface targets for searching for information and sending commands. Interacts with in-game objects. For example, a player character with their full senses will be able to pick up lightweight items. |
-| Inventory System |
-| Interaction System |
-| Persistent World-State | 
+| Inventory System | In-game objects on the player character. These objects go where the player goes and can be picked up or put down. |
+| Interaction System | A list of choices become available to the player, so that they may decide to go. They may use this to interact with their inventory or game objects around them.
+| Persistent World-State | Permanence for the location of in-game objects and the state of the navigable world. Saves everything, even players.
 | Multi-User Functionality | Simultaneous access to several users of the application at once, each with their own player character and interaction tools. | [Link](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Multi%E2%80%90User-Functionality-(Proposal))
 
-_Each requirement is chronologically ordered after pre-requisite requirements. So a description could talk about a requirement that is above it._
+_Each requirement is chronologically ordered after its prerequisite requirements. So a description could talk about a requirement that is above it._
 
 ## Additional Features
 Optional content that enhances the user experience. 
 
-These are split into two categories:
-* Features, which represent the 
-* Gameplay
+These features are split into two sub-categories:
+* Functionality, additions to the code-base that the game runs and relies on.
+* Gameplay, additional content for players within the game.
 
 Since these are not essential, each feature listed here may be ignored. However, each feature will present an additional challenge that I'd like to tackle.
 > The challenge of building these systems is itself my goal. - Reece
