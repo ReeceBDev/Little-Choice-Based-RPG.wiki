@@ -17,9 +17,9 @@ Inside each [``Room``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki
 
 ### Hierarchy
 ``GameObject``'s are split in to three categories:
-1. Conceptual - ``Base object types that must be inherited from to form a`` [``Physical``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#physical-gameobject) ``object.``
+1. [Conceptual](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#conceptual-gameobject) - ``Base object types that must be inherited from to form a`` [``Physical``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#physical-gameobject) ``object.``
 2. Immaterial - ``Objects that don't have any physical bearing in the world, but are still used to provide a technical function.``
-3. Physical - ``Real, visible objects that exist in the game environment.``
+3. [Physical](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#physical-gameobject) - ``Real, visible objects that exist in the game environment.``
 
 _GameObject itself is a 'Conceptual' entity, since it is the root parent that all other objects must inherit from._
 
@@ -45,10 +45,10 @@ _Note: Every ``Immaterial`` child class **must inherit** from the ``Immaterial``
 ### Hierarchy 
 
 ## ``Physical`` ``(GameObject)``
-A ``physical`` represents anything that physically exists in the game-environment. This ranges from furniture, fauna, equipment and even the users' player characters themselves. They can be decorative, practical or ascribed additional functionality from the ``Conceptual`` they inherit from.
+A ``Physical`` represents anything that physically exists in the game-environment. This ranges from furniture, fauna, equipment and even the users' player characters themselves. They can be decorative, practical or ascribed additional functionality from the [``Conceptual``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#conceptual-gameobject) they inherit from.
 
-Each ``Physical`` is a child of a ``Conceptual`` that best describes its use case. Every ``Conceptual`` is itself a child of ``GameObject``.
+Each ``Physical`` is a child of a [``Conceptual``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#conceptual-gameobject) that best describes its use case. Every [``Conceptual``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#conceptual-gameobject) is itself a child of ``GameObject``.
 They may also inherit from each other, such as specific models of helmet all being inherited from a base helmet class.
 
-_Note: Every ``Physical`` child class **must at some point inherit** from a ``Conceptual``._
+_Note: Every ``Physical`` child class **must at some point inherit** from a [``Conceptual``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#conceptual-gameobject)._
 ### Hierarchy 
