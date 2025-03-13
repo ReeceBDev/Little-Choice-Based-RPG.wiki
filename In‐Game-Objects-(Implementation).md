@@ -18,7 +18,7 @@ Inside each [``Room``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki
 ### Hierarchy
 ``GameObject``'s are split in to three categories:
 1. [Conceptual](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#conceptual-gameobject) - ``Base object types that must be inherited from to form a`` [``Physical``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#physical-gameobject) ``object.``
-2. Immaterial - ``Objects that don't have any physical bearing in the world, but are still used to provide a technical function.``
+2. [Immaterial](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#immaterial-gameobject) - ``Objects that don't have any physical bearing in the world, but are still used to provide a technical function.``
 3. [Physical](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#physical-gameobject) - ``Real, visible objects that exist in the game environment.``
 
 _GameObject itself is a 'Conceptual' entity, since it is the root parent that all other objects must inherit from._
