@@ -15,4 +15,40 @@ Inside each [``Room``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki
 
 ## ``GameObject``
 
-### Heirarchy
+### Hierarchy
+``GameObject``'s are split in to three categories:
+1. Conceptual - ``Base object types that must be inherited from to form a Physical object.``
+2. Immaterial - ``Objects that don't have any physical bearing in the world, but are still used to provide a technical function.``
+3. Physical - ``Real, visible objects that exist in the game environment.``
+
+_GameObject itself is a 'Conceptual' entity, since it is the root parent that all other objects must inherit from._
+
+## ``Conceptual`` ``(GameObject)``
+Each ``Conceptual`` is a child of ``GameObject``. ``Conceptual``'s must be inherited from to form a ``Physical`` object.
+Each ``Conceptual`` contains unique functions or features, such as providing descriptions to the player, or having the capability to move.
+Because ``Conceptual``'s have different use cases, they usually inherit from eachother.
+A ``Conceptual`` type must be marked as 'Abstract'.
+
+_Note: ``Conceptual`` object types can inherit from other ``Conceptual`` types._
+
+### Hierarchy 
+
+## ``Immaterial`` ``(GameObject)``
+An ``Immaterial`` represents any object that doesn't physically exist in the game-environment. They provide functions for the room or code-base.
+Each ``Immaterial`` child object is a child of the base ``Immaterial`` class, which is itself a child of ``GameObject``. Because they inherit directly from GameObject, they have no descriptors or additional functionality. 
+
+Each ``Immaterial`` child class contains a unique property named "isImmaterial" set to "True". They are otherwise entirely custom coded.
+This unique property allows other functionality across the codebase to know to exclude these objects from functions that would usually apply to all physical objects within a room.
+
+_Note: Every ``Immaterial`` child class **must inherit** from the ``Immaterial`` class._
+
+### Hierarchy 
+
+## ``Physical`` ``(GameObject)``
+A ``physical`` represents anything that physically exists in the game-environment. This ranges from furniture, fauna, equipment and even the users' player characters themselves. They can be decorative, practical or ascribed additional functionality from the ``Conceptual`` they inherit from.
+
+Each ``Physical`` is a child of a ``Conceptual`` that best describes its use case. Every ``Conceptual`` is itself a child of ``GameObject``.
+They may also inherit from each other, such as specific models of helmet all being inherited from a base helmet class.
+
+_Note: Every ``Physical`` child class **must at some point inherit** from a ``Conceptual``._
+### Hierarchy 
