@@ -4,8 +4,8 @@ The document talks about how the navigable world is implemented in the existing 
 ## Implementation Outline
 1. **Breaking up the world.** The world is broken up into small grids. These grids connect together to form one greater map (similar to how maps represent kilometres).
 2. **Representing that space** - Each of these grids are called 'Rooms'. Rooms represent any shape or volume of space. They must remain local to the player's ability to interact with the immediate space.
-3. **Using that Space** - Players can get a description of these rooms using multiple ``descriptor``.
-Players and moving objects are able to navigate between these rooms using ``RoomDirection``.
+3. **Using that Space** - Players can get a description of these rooms using multiple [``descriptor``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Navigable-World-(Implementation)#descriptor).
+Players and moving objects are able to navigate between these rooms using [``RoomDirection``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Navigable-World-%28Implementation%29/_edit#roomdirection).
 
 > Room comes from the nomenclature of old-school text-based games
 
@@ -27,7 +27,7 @@ To navigate between rooms, an object must inherit from ``MovingObject``.
 
 This movement functionality can navigate to another room by its ``RoomID``.
 The movement method is ``Move(uint destinationRoomID)``
-A ``RoomID`` is usually retrieved from any of the room's ``RoomDirection``.
+A ``RoomID`` is usually retrieved from any of the room's [``RoomDirection``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Navigable-World-%28Implementation%29/_edit#roomdirection).
 
 ## ``RoomType``
 Labels the type of a room within a set range of known values common to all rooms.
