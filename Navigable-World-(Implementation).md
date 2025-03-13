@@ -81,4 +81,4 @@ When a ``RoomDirection`` is found, the user interface displays its ``Choice`` as
 
 ![](https://github.com/ReeceBDev/Little-Choice-Based-RPG/blob/master/Wiki%20Images/Room%20class%20diagram.png)
 
-_Class diagram of ``Room`` and its related struct, ``RoomType``. The ``immaterial``-derived ``GameObject`` ``RoomDirection`` is highlighted in red._
+_Class diagram of ``Room`` and its related struct, ``RoomType``. The ``immaterial``-derived ``GameObject`` named '``RoomDirection``' is highlighted in red._
