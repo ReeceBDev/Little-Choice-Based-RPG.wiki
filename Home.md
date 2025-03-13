@@ -28,7 +28,7 @@ I will split it into three parts:
 3. **Implementations** - Documentation of features that reflects the actual codebase in practice. Should contain practical information about the usage and any considerations surrounding the codebase.
 
 The Proposals and Implementations will be further split by three topics:
-* **Requirement** - Major goal of the project as described in the [Project Outline](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Project-Outline)
+* **Requirement** - Major goal of the project as described in the [Project Outline](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Project-Outline).
 * **Feature** - Optional feature that builds upon the fundamental requirements.
 * **Mechanical** - An internal code-specific mechanism that functions independent of any particular feature or is otherwise unique or verbose enough to warrant its own documentation.
 _More information about the requirements and features can be found by first checking the Project Outline, and then by checking any documentation linked therein._
