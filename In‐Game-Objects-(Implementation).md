@@ -46,10 +46,9 @@ _Note: ``Conceptual`` object types can inherit from other ``Conceptual`` types._
 
 ## ``Immaterial`` [``(GameObject)``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject)
 An ``Immaterial`` represents any object that doesn't physically exist in the game-environment. They provide functions for the room or code-base.
-Each ``Immaterial`` child object is a child of the base ``Immaterial`` class, which is itself a child of [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject). Because they inherit directly from [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject), they have no descriptors or additional functionality. 
+Each ``Immaterial`` child class contains a unique property named ``isImmaterial`` set to `True`. This unique property allows the larger codebase to exclude these objects from functions that would usually apply to all physical objects within a room.
 
-Each ``Immaterial`` child class contains a unique property named ``isImmaterial`` set to `True`. They are otherwise entirely custom coded.
-This unique property allows other functionality across the codebase to know to exclude these objects from functions that would usually apply to all physical objects within a room.
+Each ``Immaterial`` child object is a child of the base ``Immaterial`` class, which is itself a child of [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject). Because they inherit directly from [``GameObject``](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation)#gameobject), they have no descriptors or additional functionality. 
 
 _Note: Every ``Immaterial`` child class **must inherit** from the ``Immaterial`` class._
 
