@@ -4,7 +4,7 @@ The document talks about how the navigable world is implemented in the existing 
 ## Implementation Outline
 1. **Breaking up the world.** The world is broken up into small grids. These grids connect together to form one greater map (similar to how maps represent kilometres).
 2. **Representing that space** - Each of these grids are called 'Rooms'. Rooms represent any shape or volume of space. They must remain local to the player's ability to interact with the immediate space.
-3. **Using that Space** - Players can get a description of these rooms using ``descriptors``.
+3. **Using that Space** - Players can get a description of these rooms using multiple ``descriptor``.
 Players and moving objects are able to navigate between these rooms using ``RoomDirection``.
 
 > Room comes from the nomenclature of old-school text-based games
