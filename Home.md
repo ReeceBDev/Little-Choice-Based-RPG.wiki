@@ -15,12 +15,14 @@ Player goals could stem from:
 
 _Note: In general, I'd like gameplay to potentially be challenging, but open to flexibility, with degrees of randomness and persistent danger._
 
+For more information about this project, see the [Project Outline](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Project-Outline).
+
 ## Purpose
 I need to practice implementing a wide variety of features into a large existing codebase. So I decided to create a large project that requires a strong internal organisational structure. It should be highly ambitious but achievable, broken down into small steps.
 
 > I'd like to keep the text stylistic and emotive, like a well-written story. - Reece
 
-## Directory
+## Wiki Outline
 This page acts as a concise directory towards separate elements of the wiki.
 I will split it into three parts:
 1. **Project Information** - Information pertaining to the project, such as deployment, usage and project outline.
@@ -33,11 +35,13 @@ The Proposals and Implementations will be further split by three topics:
 * **Mechanical** - An internal code-specific mechanism that functions independent of any particular feature or is otherwise unique or verbose enough to warrant its own documentation.
 _More information about the requirements and features can be found by first checking the Project Outline, and then by checking any documentation linked therein._
 
+## Directory
 ### Project Information
 - [Project Outline](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Project-Outline) - Summarises the purpose of the project, its requirements and anticipated features.
 
 ### Implementations
-
+**Requirements**
+* [Navigable World](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Navigable-World-(Implementation))
 ### Proposals
 **Requirements**
 * [Multi-User Functionality](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Multi%E2%80%90User-Functionality-(Proposal))
