@@ -26,9 +26,9 @@ Essential functionality that pertains to the fundamental objective.
 All of these requirements build a basic structure for additional features to operate within.
 
 | Requirement | Description | Page |
-| :--- | :--- | :--- |
+| :--- | :--- | :---: |
 | Navigable World | Collection of independent locations that are interconnected and freely traversable. This imitates kilometre grids on a map. | [Link](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Navigable-World-(Implementation))
-| User Interface | Shows a description of the location, and send commands back. Can present information or sub-menus, i.e. player status. |
+| User Interface | Shows a description of the location, and send commands back. Can present information or sub-menus, i.e. player status. | [Link](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation))
 | In-Game Objects | Items and characters in the world, ranging from furniture to birds. Described within each area for the player. Interactable. |
 | Player Character | A game object unique to each user. Provides the basis for what the user interface targets for searching for information and sending commands. Interacts with in-game objects. For example, a player character with their full senses will be able to pick up lightweight items. |
 | Inventory System | In-game objects on the player character. These objects go where the player goes and can be picked up or put down. |
