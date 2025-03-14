@@ -33,6 +33,7 @@ All of these requirements build a basic structure for additional features to ope
 | Player Character | A game object unique to each user. Provides the basis for what the user interface targets for searching for information and sending commands. Interacts with in-game objects. For example, a player character with their full senses will be able to pick up lightweight items. |
 | Inventory System | In-game objects on the player character. These objects go where the player goes and can be picked up or put down. |
 | Interaction System | A list of choices become available to the player, so that they may decide to go. They may use this to interact with their inventory or game objects around them.
+| World Generation | The creation of unique rooms and objects within them. May be partly automated with preconfigured options. |
 | Persistent World-State | Permanence for the location of in-game objects and the state of the navigable world. Saves everything, even players.
 | Multi-User Functionality | Simultaneous access to several users of the application at once, each with their own player character and interaction tools. | [Link](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Multi%E2%80%90User-Functionality-(Proposal))
 
