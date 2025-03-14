@@ -56,3 +56,4 @@ Since these are not essential, each feature listed here may be ignored. However,
 ### Gameplay
 * Trader Characters - `Player characters can buy and sell objects from shops.`
 * Resource Gathering - `Items are harvestable from game objects around the world.` `For example, an apple can be taken from an apple-tree, which might re-grow. Or the tree could be chopped down, for wood. The tree itself, however, is not pick-up-able.` **`Hence, the tree provides resources.`**
+
