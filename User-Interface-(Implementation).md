@@ -35,14 +35,14 @@ As a solution to this issue, this style will count the length of its current des
 If more objects are present than may be appropriate with regards to verbosity, the description should tell the user how many objects are left in the room and ask them to 'Inspect' the room for a full list._
 
 _The `Explore Style` handles descriptors as below in chronological order:_
-_1. Initialises a `description` that is is assigned a length limit._
-_2. Retrieves the `Room Descriptor` at the player characters existing location._
-_3. Counts the length of the `Room Descriptor`._
-_4. If the length limit has not been reached, it will look to fill the remaining space:_
-_5. First by adding a list of objects present in the `room`. _
-  _* This is a simple list: In this room are the following objects: (`List of objects`)._
-  _* If the list of objects exceeds the `length limit`, it will suggest "There are x more objects in the room. Press the `inspect room` option for a full list of objects.*_
-_6. If the list of objects DOESNT exceed the length limit, objects get re-iterated through and their own descriptors are displayed instead._
+1. _Initialises a `description` that is is assigned a length limit._
+2. _Retrieves the `Room Descriptor` at the player characters existing location._
+3. _Counts the length of the `Room Descriptor`._
+4. _If the length limit has not been reached, it will look to fill the remaining space:_
+5. _First by adding a list of objects present in the `room`._
+* _This is a simple list: In this room are the following objects: (`List of objects`)._
+  * _If the list of objects exceeds the `length limit`, it will suggest "There are x more objects in the room. Press the `inspect room` option for a full list of objects.*_
+6. _If the list of objects DOESNT exceed the length limit, objects get re-iterated through and their own descriptors are displayed instead._
 
 _I will provide three examples to demonstrate the different outputs this will produce.
 In the following examples these three descriptors exist:
