@@ -48,5 +48,8 @@ I'd like to aim for the option of being able to entirely replace the player char
 
 For example, if a player chooses, they should be able to implant their brain stem into a vehicle of their choice, such as an exo-suit.
 This could be beneficial as it removes the prospect of death and greatly increase their defensive capabilities, but might also reduce some of their ability to interact with the world, such as being too heavy to board a small vehicle. 
+
 Additionally, a mechanical form without arms might be unable to interact with external tools.
-This might be able to be circumvented by allowing the purchase of "helper drones". The helper drones might interface with the player character to provide ordinary vision, item interactions and so on. Perhaps drones may even be out-right possessed so that the 'player character' becomes the drones' perspective. A drone then being destroyed should revert the view back to the possessing player character. (Which allows chains of possession, if that at all were necessary.)
+This might be able to be circumvented by allowing the purchase of "helper drones". The helper drones might interface with the player character to provide ordinary vision, item interactions and so on. 
+
+Perhaps drones may even be out-right possessed so that the 'player character' becomes the drones' perspective. A drone then being destroyed should revert the view back to the possessing player character. (Which allows chains of possession, if that at all were necessary.)
