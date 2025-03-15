@@ -1,7 +1,7 @@
 ### Purpose
 Outlines what functionality User Interface provides and how it is laid out. Considers variations in the User Interface's design, including stylistic effects. Will talk about how the User Interface engages with the rest of the code-base. Functionally using the user interface should also be discussed enough to attain at least a minimum viable use-case.
 
-> This implementation is incomplete. Some content will be marked as **(Proposal)** and outline planned functionality.
+> This implementation is incomplete. Some content will be marked as **(Proposal)** and outline planned functionality in _italics_.
 
 ## Implementation Outline
 The User Interface outputs information relevant to the player's character location, condition and status. It also receives information about what options and `Choice`'s the user can perform and lists them for the user. The user can then select an option for execution by the User Interface.
@@ -15,4 +15,66 @@ User Interface Styles:
 * `Main Menu` **(Proposal)** - _Should display upon launching the game. Shows the current player account. Lets users continue as their last-played character or create a new character. If not logged in, lets players log in or play as a guest. The log in option should transition to the Authentication screen._
 * `Authentication` **(Proposal)** - _Should allow users to authenticate themselves and log in to an account. This lets them play with their player account and save their progress securely._
 
-Information displayed by the User Interface, sorted by `Style`:
+**Handling Options and `Choice`**
+Each style will generate its own list of options. These options may be created for each Choice.
+The options are internal to the User Interface, while each `Choice` is found from the existing in-game environment and then put into a choice.
+This allows full flexibility for presenting options.
+
+## `Explore Style`
+The User Interface first checks which `room` the player character is in.
+It fetches a list of descriptors and concatenates them in to one big description.
+
+**(Proposal)** _It then displays a list of possible choices.
+If the list of choices becomes too large, only essential choices should be listed, instead. Essential choices include directional choices. Below should be an instruction to "Inspect the room to interact with the objects here."_
+
+**(Proposal)** _Alternatively, this should be handled by a commander parser, akin to Zork (An existing Text-Based Game)._
+
+**Handling Descriptors** **(Proposal)**
+_Both objects and rooms have descriptors. These descriptors must be put together in a way that best describes the room without being overly verbose.
+As a solution to this issue, this style will count the length of its current description and increase the verbosity if it is able to.
+If more objects are present than may be appropriate with regards to verbosity, the description should tell the user how many objects are left in the room and ask them to 'Inspect' the room for a full list._
+
+_The `Explore Style` handles descriptors as below in chronological order:_
+_1. Initialises a `description` that is is assigned a length limit._
+_2. Retrieves the `Room Descriptor` at the player characters existing location._
+_3. Counts the length of the `Room Descriptor`._
+_4. If the length limit has not been reached, it will look to fill the remaining space:_
+_5. First by adding a list of objects present in the `room`. _
+  _* This is a simple list: In this room are the following objects: (`List of objects`)._
+  _* If the list of objects exceeds the `length limit`, it will suggest "There are x more objects in the room. Press the `inspect room` option for a full list of objects.*_
+_6. If the list of objects DOESNT exceed the length limit, objects get re-iterated through and their own descriptors are displayed instead._
+
+_I will provide three examples to demonstrate the different outputs this will produce.
+In the following examples these three descriptors exist:
+**Room Descriptor:** You sit in a vast chamber of ice and rock.
+**Feather Descriptor:** Laying on the floor is a gentle feather.
+**Stalactite Descriptor:** Hanging sharp is an ice stalactite._
+
+
+_**Full Description:** A description with only two objects might say a full description, such as:
+"You sit in a vast chamber of ice and rock (Room Descriptor). Laying on the floor is a gentle feather (Object Descriptor of Feather). Hanging sharp is an ice stalactite. (Object description of a stalactite)."_
+
+_**Minimal Description:** A description with many objects would instead read:
+"You sit in a vast chamber of ice and rock (Room Descriptor). Also here are the following: Feather, Stalactite."_
+
+_**Partial Description:** A description with some objects described and some instead listed would read:
+"You sit in a vast chamber of ice and rock (Room Descriptor). Laying on the floor is a gentle feather (Object Descriptor of Feather). Also here the following: Stalactite."_
+
+_Note: If the item list runs out of room, because there are too many items present, the game will instead ask the player to use the "Inspect" feature on the Room. This feature should display the full room description and a list of every single object, with pages for navigating the list. Much like the `Inventory Style`._
+
+**Status Bar* **(Proposal)**
+_This style contains a status bar which displays some information about the player character._
+
+_Information might include:_
+* _Current Location_
+* _Current Time In-Game_
+* _Character Name_
+* _Health_
+* _Status effects_ (Optional)
+
+## `Inventory Style`` **(Proposal)**
+_The `Inventory Style` should be opened by a user from an option within the 'Explore Style'. Upon opening, it will display at the top a Status Bar similar or identical to that of the `Explore Style`. This Status Bar should include current weight carried and maximum weight carriable._
+
+_This style will list a page of items of reasonable length. If the total number of items on a player exceeds this limit, page-change `option` should be made available. Current page and maximum page should also be displayed._
+
+_Upon selecting an item, the `Interact Style` will be opened for that item._
