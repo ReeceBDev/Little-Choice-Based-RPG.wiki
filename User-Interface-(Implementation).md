@@ -13,7 +13,6 @@ User Interface Styles:
 * `Interact` **(Proposal)** - _Should give players a list of `Choice`'s to do with an particular in-game object if there is no obvious default action._
 * `Inventory` **(Proposal)** - _Should display the players' current inventory, weight and weight limit. Should be able to span multiple pages. Allows players to select an item that they carry and interact with it further using the `Interaction Style`._
 * `Main Menu` **(Proposal)** - _Should display upon launching the game. Shows the current player account. Lets users continue as their last-played character or create a new character. If not logged in, lets players log in or play as a guest. The log in option should transition to the Authentication screen._
-* `Authentication` **(Proposal)** - _Should allow users to authenticate themselves and log in to an account. This lets them play with their player account and save their progress securely._
 
 **Handling Options and `Choice`** **(Proposal)**
 
@@ -73,9 +72,25 @@ _Information might include:_
 * _Health_
 * _Status effects_ (Optional)
 
+## `Interact` Style **(Proposal)**
+_Should display the inspect descriptor of an object._
+_Should also display all the interactions available for an object, such as dropping it, destroying it, moving it to a particular container, and all of its choices._
+
 ## `Inventory Style` **(Proposal)**
 _The `Inventory Style` should be opened by a user from an option within the 'Explore Style'. Upon opening, it will display at the top a Status Bar similar or identical to that of the `Explore Style`. This Status Bar should include current weight carried and maximum weight carriable._
 
 _This style will list a page of items of reasonable length. If the total number of items on a player exceeds this limit, page-change `option` should be made available. Current page and maximum page should also be displayed._
 
 _Upon selecting an item, the `Interact Style` will be opened for that item._
+
+## 'Main Menu Style` **(Proposal)**
+_Should display the following options upon launching the game:
+* _Play as Guest - Plays as a temporary character that may later be associated with an account._
+* _Log in as a Returning Player - Allows users to authenticate themselves and log in to an account. This lets them play with their player account and save their progress securely._
+* _Options - Option the options submenu, which could list things such as text speed, instant text, colours, and using the text parser or choice lists._
+
+_Should display the following options upon logging in:_
+* _Continue (Last played character, [`Name`], [`Location`]) - Enters the game as the last-played character._
+* _Select Character - Lists characters as options to play as, provides an option to create a new character, or delete a character._
+* _Log out of this Account - Logs out of the account._
+* _Options - As described above_
