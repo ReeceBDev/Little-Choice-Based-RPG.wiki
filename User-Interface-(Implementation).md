@@ -15,10 +15,11 @@ User Interface Styles:
 * `Main Menu` **(Proposal)** - _Should display upon launching the game. Shows the current player account. Lets users continue as their last-played character or create a new character. If not logged in, lets players log in or play as a guest. The log in option should transition to the Authentication screen._
 * `Authentication` **(Proposal)** - _Should allow users to authenticate themselves and log in to an account. This lets them play with their player account and save their progress securely._
 
-**Handling Options and `Choice`**
-Each style will generate its own list of options. These options may be created for each Choice.
+**Handling Options and `Choice`** **(Proposal)**
+
+_Each style will generate its own list of options. These options may be created for each Choice.
 The options are internal to the User Interface, while each `Choice` is found from the existing in-game environment and then put into a choice.
-This allows full flexibility for presenting options.
+This allows full flexibility for presenting options._
 
 ## `Explore Style`
 The User Interface first checks which `room` the player character is in.
