@@ -32,8 +32,7 @@ All of these requirements build a basic structure for additional features to ope
 | In-Game Objects | Items and characters in the world, ranging from furniture to birds. Described within each area for the player. Interactable. | [Link](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/In%E2%80%90Game-Objects-(Implementation))
 | Player Character | A game object unique to each user. Provides the basis for what the user interface targets for searching for information and sending commands. Interacts with in-game objects. For example, a player character with their full senses will be able to pick up lightweight items. |
 | Inventory System | In-game objects on the player character. These objects go where the player goes and can be picked up or put down. |
-| Interaction System | A list of choices become available to the player, so that they may decide to go. They may use this to interact with their inventory or game objects around them.
-| World Generation | The creation of unique rooms and objects within them. May be partly automated with preconfigured options. |
+| Interaction System | A list of choices become available to the player, so that they may decide where to go and what they will do. They may use this to interact with their inventory or game objects around them.
 | Persistent World-State | Permanence for the location of in-game objects and the state of the navigable world. Saves everything, even players.
 | Multi-User Functionality | Simultaneous access to several users of the application at once, each with their own player character and interaction tools. | [Link](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Multi%E2%80%90User-Functionality-(Proposal))
 
@@ -57,4 +56,3 @@ Since these are not essential, each feature listed here may be ignored. However,
 ### Gameplay
 * Trader Characters - `Player characters can buy and sell objects from shops.`
 * Resource Gathering - `Items are harvestable from game objects around the world.` `For example, an apple can be taken from an apple-tree, which might re-grow. Or the tree could be chopped down, for wood. The tree itself, however, is not pick-up-able.` **`Hence, the tree provides resources.`**
-
