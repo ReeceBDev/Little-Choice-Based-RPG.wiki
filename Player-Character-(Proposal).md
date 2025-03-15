@@ -41,7 +41,7 @@ Additionally, any alternative types of player-character might have alternative l
 For example, if a player is picked up by an exo-suit, they will not be able to move, for they are suspended in mid-air.
 Consequently, their ability to move might instead be replaced by a "Struggle" option, which passing successfully will release them from the exo-suit's grip, re-enabling their ability to move.
 
-## Additional Types of Player Character
+## Additional Forms of Player Character
 I'd like to aim for the option of being able to entirely replace the player characters' form entirely.
 
 > Once again, this part of the document is high-concept. Things I would love to do once base-functionality is in. I'm adding these ideas in now so that code being implemented will not block these ideas from being possible later. - Reece
