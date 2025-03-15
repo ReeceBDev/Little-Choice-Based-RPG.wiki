@@ -10,7 +10,7 @@ The User Interface can display in different ways depending on its use case. This
 
 User Interface Styles:
 * `Explore` - Describes the existing room and its contents. Provides a list of available 'Choice''s. Let's the user choose one. Executes that 'Choice.'
-* `Interaction` **(Proposal)** - _Should give players a list of `Choice`'s to do with an particular in-game object if there is no obvious default action._
+* `Interact` **(Proposal)** - _Should give players a list of `Choice`'s to do with an particular in-game object if there is no obvious default action._
 * `Inventory` **(Proposal)** - _Should display the players' current inventory, weight and weight limit. Should be able to span multiple pages. Allows players to select an item that they carry and interact with it further using the `Interaction Style`._
 * `Main Menu` **(Proposal)** - _Should display upon launching the game. Shows the current player account. Lets users continue as their last-played character or create a new character. If not logged in, lets players log in or play as a guest. The log in option should transition to the Authentication screen._
 * `Authentication` **(Proposal)** - _Should allow users to authenticate themselves and log in to an account. This lets them play with their player account and save their progress securely._
@@ -72,7 +72,7 @@ _Information might include:_
 * _Health_
 * _Status effects_ (Optional)
 
-## `Inventory Style`` **(Proposal)**
+## `Inventory Style` **(Proposal)**
 _The `Inventory Style` should be opened by a user from an option within the 'Explore Style'. Upon opening, it will display at the top a Status Bar similar or identical to that of the `Explore Style`. This Status Bar should include current weight carried and maximum weight carriable._
 
 _This style will list a page of items of reasonable length. If the total number of items on a player exceeds this limit, page-change `option` should be made available. Current page and maximum page should also be displayed._
