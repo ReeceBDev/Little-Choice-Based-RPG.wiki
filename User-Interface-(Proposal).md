@@ -40,7 +40,8 @@ The `Explore Style` handles descriptors as below in chronological order:
 5. First by adding a list of objects present in the `room`.
 * This is a simple list: In this room are the following objects: (`List of objects`).
   * If the list of objects exceeds the `length limit`, it will suggest "There are x more objects in the room. Press the `inspect room` option for a full list of objects.*
-6. If the list of objects DOESNT exceed the length limit, objects get re-iterated through and their own descriptors are displayed instead.
+6. If the list of objects DOESNT exceed the `length limit`, objects get re-iterated through and their own descriptors are displayed instead.
+7. Once again, this detailed re-iterating stops at the point where the `length limit` would become exceeded.
 
 **Description Examples**
 I will provide three examples to demonstrate the different outputs this will produce.
