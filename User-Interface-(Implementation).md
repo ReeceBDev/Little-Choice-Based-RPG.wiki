@@ -72,7 +72,7 @@ _Information might include:_
 * _Health_
 * _Status effects_ (Optional)
 
-## `Interact` Style **(Proposal)**
+## `Interact Style` **(Proposal)**
 _Should display the inspect descriptor of an object._
 _Should also display all the interactions available for an object, such as dropping it, destroying it, moving it to a particular container, and all of its choices._
 
@@ -83,7 +83,7 @@ _This style will list a page of items of reasonable length. If the total number 
 
 _Upon selecting an item, the `Interact Style` will be opened for that item._
 
-## 'Main Menu Style` **(Proposal)**
+## `Main Menu Style` **(Proposal)**
 _Should display the following options upon launching the game:
 * _Play as Guest - Plays as a temporary character that may later be associated with an account._
 * _Log in as a Returning Player - Allows users to authenticate themselves and log in to an account. This lets them play with their player account and save their progress securely._
