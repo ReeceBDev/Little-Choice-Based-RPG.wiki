@@ -54,3 +54,4 @@ _More information about the requirements and features can be found by first chec
 ### Proposals
 **Requirements**
 * [Multi-User Functionality](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/Multi%E2%80%90User-Functionality-(Proposal))
+* [User Interface](https://github.com/ReeceBDev/Little-Choice-Based-RPG/wiki/User-Interface-(Proposal))
