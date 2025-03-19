@@ -7,14 +7,16 @@ Proposal for the Persistent-State functionality. Outline high-level technical de
 ## Requirements
 * Persistence of the World-State during Run-Time
 * Loading the persistent world-state upon starting the server.
-* 
+* New objects should be loaded 
 * Locking per object to remain compliant with [ACID Principles](https://en.wikipedia.org/wiki/ACID)
   * This should be set on the (Data Mapper/Table Gateway/The in-game object listing itself), **not a key on the Database**, in-case of a server-crash.
 
 
 
 ## Additional Feature (Optional)
-* Loading the persistent world-state during run-time. 
+* De-constrain the size of the world from RAM.
+Reason: RAM is limited. Automatic world generation will feature in parts of the game-world. (Low prority - I've enough ram for now by far.)
+Solution: Loading the persistent world-state during run-time. 
 This requires:
   * High performance
   * Regions around the players to load.
