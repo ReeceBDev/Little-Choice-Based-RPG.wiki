@@ -1,5 +1,6 @@
 ### Purpose
 Proposal for the Persistent-State functionality. Outline high-level technical details and suggest an implementation. Will additionally look at how the persistent state will be backed-up and updated, since changes to the main code may otherwise clash with the persistent-state database.
+Updating the database should be done using [EF Core](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/#ef-core). (Outline the purpose behind using EF Core)
 
 ## Feature Outline
 The state of the world should have permanence. This means that the objects and rooms within the environment need to be saved to disk. All changes to the world-state should be replicated very often, preferably after every single change. This data must be loaded again when the game starts. Updates to the game code must be reflected in the permanence data to remain compliant. Permanence data should be generated on game-start. But when data needs to be changed, it must only be changed minimally. 
