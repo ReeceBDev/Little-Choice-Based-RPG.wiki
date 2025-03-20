@@ -18,8 +18,19 @@ The state of the world should have permanence. This means that the objects and r
   * An error should throw when trying to connect before this.
 * Any changes to rooms players are within should be checked to see if they become trapped. If there is no unconditionally accessible RoomDirection, players should be moved to their re-spawn point or previously visited town. _Players should be informed of this next time they log-in._
 
-## Implementation (Incomplete)
-A database should be deployed to contain the data for objects. Upon loading the game, 
+## Implementation
+A [PostgreSQL](https://www.postgresql.org/) database should be deployed to contain the data for objects. Upon loading the game, the database should be populated with new and updated information. Updated information should intelligently over-write old information.
+
+> I greatly value automation. I want to automate schema updates and data changes, instead of generating-then-deploying database migration code _manually_. ~ Reece
+
+**Note:** Ordinarily, databases reflect relationships independent of object-oriented programming. I will proceed to model the database around the objects, not the data within them. The purpose of the database is solely to provide permanence for largely unique datasets where the only commonalities are types and inheritance. (Proceeding like this prevents additional complexity being added needlessly to try to fulfil the idea of what a database "Should" be. This is okay as it is commonly seen in real-world practice.)
+
+## Database Structure (Incomplete)
+The database should be structured around the [Concrete Class Table Pattern](https://martinfowler.com/eaaCatalog/concreteTableInheritance.html), which maps one unique table to each unique object-type.
+
+Data will be denormalised. Therefore, each table will contain information relevant to the object. (Do I want to denormalise the data? Whats the purpose if im only changing things outside the database...)
+**Note:** Modifications to the dataset should only occur by changing the associated `JSON` or -- wait, am I changing the JSON or the code itself? Which one will update the schema and when?
+
 Recursive CTE
 Concrete class tables (?)
 Denormalisation (For visualising data in a database for ease of modification.)
