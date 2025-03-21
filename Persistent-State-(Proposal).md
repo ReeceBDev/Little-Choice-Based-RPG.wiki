@@ -1,6 +1,5 @@
 ### Purpose
 Proposal for the Persistent-State functionality. Outline high-level technical details and suggest an implementation. Will additionally look at how the persistent state will be backed-up and updated, since changes to the main code may otherwise clash with the persistent-state database.
-Updating the database should be done using [EF Core](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/#ef-core). (Outline the purpose behind using EF Core)
 
 ## Feature Outline
 The state of the world should have permanence. This means that the objects and rooms within the environment need to be saved to disk. All changes to the world-state should be replicated very often, preferably after every single change. This data must be loaded again when the game starts. Updates to the game code must be reflected in the permanence data to remain compliant. Permanence data should be generated on game-start. But when data needs to be changed, it must only be changed minimally. 
@@ -21,21 +20,51 @@ The state of the world should have permanence. This means that the objects and r
 
 ## Implementation
 A [PostgreSQL](https://www.postgresql.org/) database should be deployed to contain the data for objects. Upon loading the game, the database should be populated with new and updated information. Updated information should intelligently over-write old information.
+Interacting with the database should be done using [EF Core](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/#ef-core). (Outline the purpose behind using EF Core)
 
 > I greatly value automation. I want to automate schema updates and data changes, instead of generating-then-deploying database migration code _manually_. ~ Reece
 
 **Note:** Ordinarily, databases reflect relationships independent of object-oriented programming. I will proceed to model the database around the objects, not the data within them. The purpose of the database is solely to provide permanence for largely unique datasets where the only commonalities are types and inheritance. (Proceeding like this prevents additional complexity being added needlessly to try to fulfil the idea of what a database "Should" be. This is okay as it is commonly seen in real-world practice.)
 
-## Database Structure (Incomplete)
-The database should be structured around the [Concrete Class Table Pattern](https://martinfowler.com/eaaCatalog/concreteTableInheritance.html), which maps one unique table to each unique object-type.
+## Database Structure
+The database should be structured around the [Concrete Table Inheritance Pattern](https://martinfowler.com/eaaCatalog/concreteTableInheritance.html), which maps one unique table to each unique object-type.
 
-Data will be denormalised. Therefore, each table will contain information relevant to the object. (Do I want to denormalise the data? Whats the purpose if im only changing things outside the database...)
+**All entries must contain:**
+* A Unique ID, which does not change every time the object is instantiated.
+  * This ID must somehow associate with the original object seed. Otherwise, changes to the seed will not effect the object...... (More Below in Potential Issues)
+* Type, for instantiating the objects in-memory.
+
+There must be a Room Table, also...
+
+**Note:** Since objects are instantiated and then stored in-memory, it will be quicker to query the in-memory objects directly, rather than trying to query the database for additional relations. Therefore, no parent information or inheritance information is required.
+Wait, isn't it better to use NoSQL then...
+
+## Potential Issues:
+** Issue: ** Changes to an objects' original seed will not effect the object in the database.
+** Reason: ** Objects will not be associable with their unique implementations after being initially seeded. A database entry's UniqueID cannot be easily associated with the original object seed. Therefore, changes will not replicate upon being updated.
+** Solution: ** Changes to a `Room` should always regenerate that room from scratch. Only changes to
+
+Customised Room Seeding JSONs -> Populate Room Schemas (Code) -> Require unique objects, which get populated by Customised Object Seeding JSONs -> Objects Schemas (Code)
+
+Regenerating Rooms should be done by a re-runnable command. It should also be able to regenerate only each variant if it wants to. Regenerated rooms should also refresh the RoomDirections of the re-generated rooms.
+
+Regenerating Unique Rooms should be done every time a change is made to their Customised Room seeding JSONs.
+
+Regenerating objects should be done every time a change is made to their customised object JSONs. Player-owned objects should be re-generated, but kept on the player.
+Rooms will contain lists of object JSONs that it should contain. Those object JSONs will contain all the unique objects in that room.
+
+**Note:** The JSONs are used to customise the code schemas. Therefore, changes to the code don't matter, since the code itself will never declare state about a room or object. If the code changes something that a JSON must declare or previously declared, then updates to the JSONs will have to occur anyway. Subsequently, the database will be updated to reflect the JSONs. But wait, doesnt the database schema reflect the CODE SCHEMAS? Oh my god.
+
+## The Concrete Table Inheritance Pattern
+
+In the [Concrete Table Inheritance Pattern](https://martinfowler.com/eaaCatalog/concreteTableInheritance.html) pattern, each table only contains its own instantiations (instead of requiring cross-referencing which spreads child information across parent classes.) This allows all the data easily navigable and readable. All relevant data is immediately visible even when looking directly at the database itself.
+
+**Denormalised Schema** The data schemes are denormalised in the [Concrete Table Inheritance Pattern](https://martinfowler.com/eaaCatalog/concreteTableInheritance.html). 
+This means that each table will contain all the data relevant to a type. For example, a "Tree" table will contain all the information contained in its parent class "Plant".
+ 
+**Concrete Classes Only** Only concrete classes have tables in the [Concrete Table Inheritance Pattern](https://martinfowler.com/eaaCatalog/concreteTableInheritance.html). For example, if the "plant" is abstract, there is no need for a "plant" table.
+
 **Note:** Modifications to the dataset should only occur by changing the associated `JSON` or -- wait, am I changing the JSON or the code itself? Which one will update the schema and when?
-
-Recursive CTE
-Concrete class tables (?)
-Denormalisation (For visualising data in a database for ease of modification.)
-WAIT. Modifying a child-class wont modify the parent class and visa versa... unless automated... Since this is an edge-case, maybe i shouldnt worry abot it anyway. Maybe commands in the console will suffice, too.
 
 ## Potential Issues
 **Issue:** Re-joining players will be read from the database. Leaving players will have their changes replicated to the database.
@@ -69,3 +98,9 @@ Re-joining players will only be allowed to re-join when considered "Offline". Th
 * **Solution:** Players and systems interact only with live objects, not with database data.
 
 **Note: Only read and modify objects in-memory. Do not read directly from the database. In-memory objects are a single source of truth. Reading from the database at the same time means both the in-memory objects and the database-objects act as a source of truth. Running the server from the database at the same time as having those objects in-memory will cause a contingency conflict. It is okay to make reads on the database when no objects are loaded in memory.**
+
+* **Issue:** No easy way to modify several objects across rooms, when the rooms are unknown.
+
+* **Reason:** If objects are not loaded in-memory, they will not be able to listen to events.
+
+* **Solution:** Inheritance hierarchies will need their own table. Similarly, all entries will need a reference to their parent type. Similarly, groups of objects may also need their own table. 
