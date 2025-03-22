@@ -2,9 +2,9 @@
 Proposal for the Persistent-State functionality. Outline high-level technical details and suggest an implementation. Will additionally look at how the persistent state will be backed-up and updated, since changes to the main code may otherwise clash with the persistent-state database.
 
 ## Feature Outline
-The state of the world should have permanence. This means that the objects and rooms within the environment need to be saved to disk. All changes to the world-state should be replicated very often, preferably after every single change. This data must be loaded again when the game starts. Updates to the game code must be reflected in the permanence data to remain compliant. Permanence data should be generated on game-start. But when data needs to be changed, it must only be changed minimally. 
+The state of the world should have permanence. This means that the objects and rooms within the environment need to have their properties and status saved to disk. All changes to the world-state should be replicated very often, preferably after every single change. This data must be loaded again when the game starts. Updates to the game code must be reflected in the permanence data to remain compliant. Permanence data should be generated on game-start. Updates to the game should update data in the database, but only as minimal as necessary, in order to best preserve world-state.
 
-**For example,** changing the fields on an object should just add and remove the fields for that permanence data. But removing that type of object entirely from the game should remove that permanence data entirely. Similarly, changing which objects are within a room should regenerate those rooms, but retain items that are in players' possessions.
+**For example,** changing the properties on an object's code should add and remove the database properties for that permanence data. But removing that type of object entirely from the game should remove that permanence data entirely. Similarly, changing which objects are within a room should regenerate those rooms, but retain items that are in players' possessions.
 
 ## Requirements
 * Persistence of the World-State during Run-Time.
@@ -24,7 +24,7 @@ Interacting with the database should be done using [EF Core](https://learn.micro
 
 > I greatly value automation. I want to automate schema updates and data changes, instead of generating-then-deploying database migration code _manually_. ~ Reece
 
-**Note:** Ordinarily, databases reflect relationships independent of object-oriented programming. I will proceed to model the database around the objects, not the data within them. The purpose of the database is solely to provide permanence for largely unique datasets where the only commonalities are types and inheritance. (Proceeding like this prevents additional complexity being added needlessly to try to fulfil the idea of what a database "Should" be. This is okay as it is commonly seen in real-world practice.)
+**Note:** Ordinarily, databases reflect relationships independent of object-oriented programming. The purpose of the database is solely to provide permanence for largely unique datasets where the only commonalities are types and inheritance. I will proceed to model the database around the objects, not the data within them. (Proceeding like this prevents additional complexity being added needlessly to try to fulfil the idea of what a database "Should" be. This is commonly seen in real-world practice.)
 
 ## Database Structure
 The database should be structured around the [Concrete Table Inheritance Pattern](https://martinfowler.com/eaaCatalog/concreteTableInheritance.html), which maps one unique table to each unique object-type.
