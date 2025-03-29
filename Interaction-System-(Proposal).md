@@ -3,6 +3,7 @@ I'm quickly putting notes here about considerations I've made in regards to the 
 
 I updated the interaction system fully but the exact ins and outs of handling interactions on GameObjects require further considerations.
 For example:
+* Encapsulating common functions
 * Handling Concurrency
 * Dynamically adding and removing possible interactions
 
