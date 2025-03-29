@@ -149,4 +149,6 @@ The creator will then look at the properties that it needs and ask:
 What descriptors do you want, yada yada, and assume "Yes" for everything else, like breakability and so on.
 It should also populate the creator with existing properties that may have already been set.
 
-2. Add and set the properties
+2. Upsert the properties
+
+3. This should automatically trigger interaction population using the new property change observer events.
