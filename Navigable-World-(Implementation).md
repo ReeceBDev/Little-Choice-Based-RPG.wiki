@@ -52,7 +52,7 @@ In the following example:
 | Priority | Description | Object States |
 | :---: | :--- | :--- |
 | P. 1 | "You see a burnt tree stump." | Requires: Tree, burned, with ID 001 |
-| P. 2 | "You see a tree on fire!" | Requires: Tree, with ID 001. |
+| P. 2 | "You see a tree with leaves." | Requires: Tree, with ID 001. |
 
 _The lower the number, the higher the priority._
 
